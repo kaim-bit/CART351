@@ -301,11 +301,11 @@ window.onload = function () {
       "rgba(201, 215, 255, 0.5)",
       "rgba(255, 242, 211, 0.5)",
       "rgba(255, 255, 255, 0.7)",
-      "rgba(51, 102, 255,.4)",
-      "rgba(77, 121,255,.6)",
+      "rgba(121, 121, 121, 0.4)",
+      "rgba(255, 243, 233, 0.6)",
       "rgba(255, 255, 255, 0.6)",
-      "rgba(128, 159, 255,.4)",
-      "rgba(153, 179, 255,.3)",
+      "rgba(89, 89, 89, 0.4)",
+      "rgba(97, 97, 97, 0.3)",
       "rgba(179, 198, 255,.6)",
       "rgba(204, 217, 255,.4)",
     ];
@@ -315,7 +315,7 @@ window.onload = function () {
     }
     document.querySelector("#parent-wrapper").style.background =
       "rgb(0, 0, 0)";
-    description.textContent = "WARPED MOOD";
+    description.textContent = "Warped mood";
     description.style.color = "rgba(116, 117, 122, 0.5)";
 
     for (let i = 0; i < resultSet.length - 1; i++) {
@@ -337,7 +337,7 @@ window.onload = function () {
           "point_two"
         )
       );
-      /*** circle drawing ***/
+      /*** circle drawing with some fazaz ***/
       let wob = Math.sin(i * 0.65) * 45 + Math.cos(i * 0.19) * 35;
       let wAngle = angle + Math.sin(angle * 4) * 0.22;
       let wRadius = scalar + Math.sin(angle * 5) * 60 + Math.cos(angle * 9) * 24 + wob;
@@ -367,7 +367,7 @@ window.onload = function () {
     description.style.color = "rgb(236, 255, 184)";
 
 
-
+    // colors of the rainbow (:
     let rainbow = ["red", "orange", "yellow", "green", "blue", "indigo", "violet"];
     let coloredEvents = {};
     let colorIndex = 0;
@@ -429,7 +429,7 @@ window.onload = function () {
     const wrapper = document.querySelector("#parent-wrapper");
     const results = resultObj.results;
     wrapper.style.background = "rgb(247, 206, 206)";
-    description.textContent = "MONDAY (BLUE) / TUESDAY (ORANGE)";
+    description.textContent = "monday blue : tuesday orange";
     description.style.color = "rgb(0, 0, 0)";
 
     if (results.length === 0) {
@@ -497,8 +497,8 @@ window.onload = function () {
     const results = resultObj.results;
     const height = 650;
     stage.style.height = `${height}px`;
-    wrapper.style.background = "rgb(156, 208, 243)";
-    description.textContent = "NEGATIVE-MOOD WEATHER STAR";
+    wrapper.style.background = "rgb(156, 214, 253)";
+    description.textContent = "negative mood bowtie";
     description.style.color = "rgb(85, 67, 125)";
 
     if (results.length === 0) {
