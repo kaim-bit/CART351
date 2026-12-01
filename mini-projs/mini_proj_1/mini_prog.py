@@ -19,8 +19,8 @@ def index():
 @app.route("/first-gif") #image stuff
 def first_gif():
     return send_from_directory(os.path.join(app.root_path, "images"), "first-0001.gif")
-#image stuff
 
+#image stuff
 @app.route("/question-gif/<path:filename>")
 def question_gif(filename):
     return send_from_directory(os.path.join(app.root_path, "images"), filename)
@@ -74,7 +74,7 @@ def QuestionNine():
 @app.route("/QuestionTen.html", methods=["GET", "POST"])
 def QuestionTen():
     return handle_question("QuestionTen.html", "question_10_answer")
-
+ 
 #handles questions as in the name basically shows a question and saves the answer then gives the next question
 def handle_question(template_name, answer_key, next_question=None):
     if request.method == "POST":
