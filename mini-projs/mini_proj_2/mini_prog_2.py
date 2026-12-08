@@ -10,8 +10,6 @@ load_dotenv()
 app = Flask(__name__)
 
 mongo_uri = os.environ.get("MONGODB_URI")
-if not mongo_uri:
-    raise RuntimeError("MONGODB_URI must be set in the environment or .env file.")
 
 app.config["MONGO_URI"] = mongo_uri
 
@@ -183,7 +181,7 @@ def recieve_surv():
 @app.route("/game/results", methods=["POST"])
 def game_results():
     game_started_at = session.pop("game_started_at", None)
-    time_alive = int(time.time() - game_started_at) if game_started_at else 0
+    time_alive = int(time.time() - game_started_at) if game_started_at else 0 # had to look up, weird bug
     won = time_alive > 60
 
 # GAME STUFF
@@ -235,6 +233,7 @@ def game_result_page():
 
     if results is None:
         return redirect(url_for("undergroundTwo"))
+    
     return render_template(
         "game_results.html",
         results=results,
