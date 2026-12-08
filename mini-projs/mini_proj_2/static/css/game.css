@@ -1,12 +1,12 @@
 body {
-    background-color: rgb(2, 4, 7);
+    background-color: #000;
 }
 
 main {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgb(2, 5, 10);
+    background-color: #050405;
     border-radius: 50px;
 }
 
@@ -82,39 +82,78 @@ main {
     justify-content: center;
     align-items: center;
     gap: 20px;
-    background: rgb(2, 5, 10);
-    border-radius: 12px;
+    background: #0d0d0d;
+    border-radius: 16px;
     text-align: center;
-    color: rgb(235, 225, 228);
+    color: #e6e6e6;
 }
 
 .game-results h1 {
     margin: 0;
     font-size: clamp(2.5rem, 7vw, 4.5rem);
-    color: rgb(245, 240, 240);
-}
-
-.game-results h2 {
-    margin: 0;
-    color: rgb(245, 240, 240);
+    color: #eee;
 }
 
 .game-results p {
     max-width: 32rem;
     margin: 0;
-    color: rgb(220, 214, 218);
-    font-size: 40px;
+    color: #aaa;
+    font-size: clamp(1.1rem, 3vw, 1.75rem);
     line-height: 1.5;
 }
 
-.game-results #answer-status {
+.game-results label {
+    color: #ddd;
+}
+
+.game-results form {
+    display: flex;
+    width: min(100%, 360px);
+    flex-direction: column;
+    gap: 12px;
+}
+
+.game-results input {
+    padding: 10px;
+    border: 0;
+    outline: none;
+    border-radius: 8px;
+    background: #000;
+    color: #eee;
+    font: inherit;
+    box-shadow: none;
+}
+
+.game-results input:focus,
+.game-results input:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.game-results button {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #111;
+    color: #eee;
+    cursor: pointer;
+    font: inherit;
+}
+
+
+.game-results button:hover,
+.game-results button:focus-visible {
+    background: #1b1b1b;
+}
+
+.game-page #game-status {
     font-size: 1rem;
 }
 
 .game-results #answer-list {
     max-width: 32rem;
     margin: 0;
-    color: rgb(220, 214, 218);
+    color: #ccc;
     text-align: left;
     white-space: pre-wrap;
 }

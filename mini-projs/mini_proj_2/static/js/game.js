@@ -7,7 +7,6 @@ let smileEnemyImages = [];
 let timeAlive = 0;
 let start = 0;
 let ended = false;
-let responseRequest;
 
 function setup() {
     const gameBox = document.getElementById("game-canvas");
@@ -43,7 +42,6 @@ function setup() {
     }
 
     start = millis();
-    responseRequest = saveSurveyAnswers();
 }
 
 
@@ -141,28 +139,10 @@ function checkCollisions() {
     }
 }
 
-async function finishGame() {
-    await responseRequest;
-
+function finishGame() {
     const form = document.getElementById("game-results-form");
     document.getElementById("time-alive").value = timeAlive;
     form.submit();
-}
-
-async function saveSurveyAnswers() {
-    try {
-        const saveResponse = await fetch(window.surveySaveUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ answers: window.surveyAnswers })
-        });
-
-        if (!saveResponse.ok) {
-            throw new Error(`Saving answers failed (${saveResponse.status}).`);
-        }
-    } catch (error) {
-        console.error("Could not save the questionnaire answers:", error);
-    }
 }
 
 function drawPlayer() {

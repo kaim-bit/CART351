@@ -1,2 +1,3 @@
+.env
 instance/survey_responses.json
 instance/survey_responses_*.tmp

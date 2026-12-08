@@ -1,0 +1,32 @@
+{% extends "underground_base.html" %}
+
+{% block content %}
+<div class="underground-content">
+    <section class="start-page">
+        <h1>Welcome.</h1>
+        <p class="story">Caught some of your friends aswell..</p>
+        <a class="button" href="{{ url_for('undergroundTwo') }}">FIGHT ME</a>
+    </section>
+
+    <section class="saveddata" aria-labelledby="saveddataH">
+        <h2 id="mycolectionthing">My Collection</h2>
+        {% if submissions %}
+        {% for name, named_submissions in submissions|groupby("name") %}
+        <article class="savedperson">
+            <h3>{{ name }}</h3>
+            {% for submission in named_submissions %}
+            <dl class="answersL">
+                {% for question, answer in submission["answers"].items() %}
+                <div class="answersR">
+                    <dt>{{ question_labels.get(question, question) }}</dt>
+                    <dd>{{ answer }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+            {% endfor %}
+        </article>
+        {% endfor %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

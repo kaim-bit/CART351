@@ -1,0 +1,56 @@
+{% extends "underground_base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+<section class="game-results">
+    {% if results.won %}
+    <h1>WON</h1>
+    <p>You survived for {{ results.time_alive }} seconds. Enter a name to erase all saved submissions for that person.
+    </p>
+    {% if delete_message %}
+    <p aria-live="polite">{{ delete_message }}</p>
+    {% endif %}
+    {% if deletion_done %}
+    <p>The data is wiped. now get out of here... NOW!</p>
+    {% else %}
+    <form action="{{ url_for('delete_saved_data') }}" method="POST">
+        <label for="delete-name">Name to erase:</label>
+        <input type="text" id="delete-name" name="name" maxlength="200" required>
+        <button type="submit">Erase all matching data</button>
+    </form>
+    {% endif %}
+    {% else %}
+    <p>It's all mine. {{ results.time_alive }} seconds. your secrets will be with me.</p>
+    <pre id="answer-list"></pre>
+    <script>
+        const savedAnswersUrl = {{ url_for('recieve_surv') | tojson }};
+        async function showSavedAnswers() {
+            try {
+                const response = await fetch(savedAnswersUrl);
+                const savedData = await response.json();
+                const answers = savedData.answers;
+
+                const answerText =
+                    `Question 1: ${answers["Question 1"]}\n` +
+                    `Question 2: ${answers["Question 2"]}\n` +
+                    `Question 3: ${answers["Question 3"]}\n` +
+                    `Question 4: ${answers["Question 4"]}\n` +
+                    `Question 5: ${answers["Question 5"]}\n` +
+                    `Question 6: ${answers["Question 6"]}\n` +
+                    `Question 7: ${answers["Question 7"]}\n` +
+                    `Question 8: ${answers["Question 8"]}\n` +
+                    `Question 9: ${answers["Question 9"]}\n` +
+                    `Question 10: ${answers["Question 10"]}`;
+
+                document.getElementById("answer-list").textContent = answerText;
+            } catch (error) {
+                console.error("Could not load the saved answers:", error);
+            }
+        }
+
+        showSavedAnswers();
+    </script>
+    {% endif %}
+    <a class="button" href="{{ url_for('underground') }}">Next</a>
+</section>
+{% endblock %}
