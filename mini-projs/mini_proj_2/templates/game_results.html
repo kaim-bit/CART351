@@ -16,7 +16,7 @@
     <form action="{{ url_for('delete_saved_data') }}" method="POST">
         <label for="delete-name">Name to erase:</label>
         <input type="text" id="delete-name" name="name" maxlength="200" required>
-        <button type="submit">Erase all matching data</button>
+        <button type="submit">Erase the profile</button>
     </form>
     {% endif %}
     {% else %}
