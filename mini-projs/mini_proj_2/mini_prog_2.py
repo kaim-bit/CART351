@@ -214,6 +214,7 @@ def delete_saved_data():
     if deleted_count_thing:
         session["delete_message"] = f"Got rid of {deleted_count_thing} sweet sweet answers for {name}. they were a personal favorite of mine..."
         session["data_wiped"] = True
+        
         #if names the same
         if session.get("question_1_answer", "").strip() == name:
             session.pop("survey_id", None)
